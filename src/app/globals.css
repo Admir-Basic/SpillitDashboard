@@ -1,0 +1,141 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/*
+ * Theme values come from src/theme/tokens.ts → src/theme/css.ts, which renders
+ * the raw `--sp-*` variables in the root layout. Never hardcode colors here.
+ * Dark is the default; `data-theme="light"` on <html> switches to light.
+ */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+@custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
+
+@theme inline {
+  /* Spillit tokens (PLAN.md §12) */
+  --color-bg: var(--sp-bg);
+  --color-surface: var(--sp-surface);
+  --color-surface-alt: var(--sp-surface-alt);
+  --color-primary: var(--sp-primary);
+  --color-accent: var(--sp-accent);
+  --color-on-accent: var(--sp-on-accent);
+  --color-pink: var(--sp-pink);
+  --color-sky: var(--sp-sky);
+  --color-sun: var(--sp-sun);
+  --color-danger: var(--sp-danger);
+  --color-text: var(--sp-text);
+  --color-text-muted: var(--sp-text-muted);
+  --color-primary-deep: var(--sp-primary-deep);
+  --color-on-dark: var(--sp-on-dark);
+  --color-on-light: var(--sp-on-light);
+  --color-highlight: var(--sp-highlight);
+  --color-line: var(--sp-border);
+
+  /* Calm tinted fills (chips, badges) and AA colored text on them (PLAN.md §12.2) */
+  --color-primary-soft: var(--sp-primary-soft);
+  --color-accent-soft: var(--sp-accent-soft);
+  --color-pink-soft: var(--sp-pink-soft);
+  --color-sky-soft: var(--sp-sky-soft);
+  --color-sun-soft: var(--sp-sun-soft);
+  --color-danger-soft: color-mix(in oklab, var(--sp-danger) 18%, var(--sp-surface));
+  --color-primary-text: var(--sp-primary-text);
+  --color-accent-text: var(--sp-accent-text);
+  --color-pink-text: var(--sp-pink-text);
+  --color-sky-text: var(--sp-sky-text);
+  --color-sun-text: var(--sp-sun-text);
+
+  --radius-card: var(--sp-radius-card);
+  --radius-input: var(--sp-radius-input);
+  --radius-pill: var(--sp-radius-pill);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-display);
+
+  /* shadcn/ui semantic colors (raw values in :root below) */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  /* shadcn/ui semantic variables, mapped onto Spillit tokens.
+     `--primary` / `--accent` keep the Spillit meaning (violet / lime). */
+  --background: var(--sp-bg);
+  --foreground: var(--sp-text);
+  --card: var(--sp-surface);
+  --card-foreground: var(--sp-text);
+  --popover: var(--sp-surface);
+  --popover-foreground: var(--sp-text);
+  --primary: var(--sp-primary);
+  --primary-foreground: var(--sp-on-dark);
+  --secondary: var(--sp-surface-alt);
+  --secondary-foreground: var(--sp-text);
+  --muted: var(--sp-surface-alt);
+  --muted-foreground: var(--sp-text-muted);
+  --accent: var(--sp-accent);
+  --accent-foreground: var(--sp-on-accent);
+  --destructive: var(--sp-danger);
+  --border: color-mix(in oklab, var(--sp-text) 12%, transparent);
+  --input: color-mix(in oklab, var(--sp-text) 16%, transparent);
+  --ring: var(--sp-primary);
+  --chart-1: var(--sp-bar-1);
+  --chart-2: var(--sp-bar-2);
+  --chart-3: var(--sp-bar-3);
+  --chart-4: var(--sp-bar-4);
+  --chart-5: var(--sp-bar-5);
+  --sidebar: var(--sp-surface);
+  --sidebar-foreground: var(--sp-text);
+  --sidebar-primary: var(--sp-primary);
+  --sidebar-primary-foreground: var(--sp-on-dark);
+  --sidebar-accent: var(--sp-surface-alt);
+  --sidebar-accent-foreground: var(--sp-text);
+  --sidebar-border: color-mix(in oklab, var(--sp-text) 12%, transparent);
+  --sidebar-ring: var(--sp-primary);
+  --radius: 0.75rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+  }
+  body {
+    @apply bg-bg text-text antialiased;
+  }
+}
