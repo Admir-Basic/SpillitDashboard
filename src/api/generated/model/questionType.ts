@@ -21,4 +21,5 @@ export const QuestionType = {
   TEAMS: 'TEAMS',
   ROLE: 'ROLE',
   CUSTOM: 'CUSTOM',
+  WRITE: 'WRITE',
 } as const;

@@ -8,7 +8,7 @@ import { useAdminListWorstQuestions } from '@/api/generated/endpoints/admin-mode
 import { Num } from '@/components/admin/format';
 import { ErrorState } from '@/components/admin/states';
 import { StatusBadge } from '@/components/admin/status-badge';
-import { EntityLink, FilterSelect, humanize, Section, SimpleTable } from '@/components/admin/users/common';
+import { EntityLink, FilterSelect, questionTypeLabel, Section, SimpleTable } from '@/components/admin/users/common';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Switch } from '@/components/ui/switch';
@@ -77,7 +77,7 @@ export function WorstQuestions() {
                 <span className="flex flex-col gap-1">
                   <span className={cn('font-medium', !q.isActive && 'text-text-muted line-through')}>{q.text}</span>
                   <span className="flex flex-wrap items-center gap-1.5">
-                    <StatusBadge>{humanize(q.type)}</StatusBadge>
+                    <StatusBadge>{questionTypeLabel(q.type)}</StatusBadge>
                     {!q.isActive ? <StatusBadge tone="danger">Inactive</StatusBadge> : null}
                   </span>
                 </span>

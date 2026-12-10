@@ -15,4 +15,5 @@ export const AdminGroupDetailQuestionsItemSource = {
   CUSTOM: 'CUSTOM',
   PINNED: 'PINNED',
   QUICK: 'QUICK',
+  AI: 'AI',
 } as const;

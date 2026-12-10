@@ -22,4 +22,9 @@ export type AppConfigPrices = {
      * @maximum 9007199254740991
      */
   streakSave: number;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  aiQuestions: number;
 };

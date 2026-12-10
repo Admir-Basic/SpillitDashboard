@@ -22,7 +22,9 @@ import type {
 
 import type {
   GroupRecap,
-  RecapList
+  GroupYearRecap,
+  RecapList,
+  YearRecapList
 } from '../../model';
 
 import { customFetch } from '../../../client';
@@ -244,6 +246,214 @@ export function useGetGroupRecap<TData = Awaited<ReturnType<typeof getGroupRecap
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
   const queryOptions = getGetGroupRecapQueryOptions(id,recapId,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+export const getListGroupYearRecapsUrl = (id: string,) => {
+
+
+
+
+  return `/v1/groups/${id}/year-recaps`
+}
+
+/**
+ * @summary Year-in-review recaps of the group, newest first
+ */
+export const listGroupYearRecaps = async (id: string, options?: Parameters<typeof customFetch>[1]): Promise<YearRecapList> => {
+
+  return customFetch<YearRecapList>(getListGroupYearRecapsUrl(id),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListGroupYearRecapsQueryKey = (id: string,) => {
+    return [
+    `/v1/groups/${id}/year-recaps`
+    ] as const;
+    }
+
+
+export const getListGroupYearRecapsQueryOptions = <TData = Awaited<ReturnType<typeof listGroupYearRecaps>>, TError = unknown>(id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listGroupYearRecaps>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListGroupYearRecapsQueryKey(id);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listGroupYearRecaps>>> = ({ signal }) => listGroupYearRecaps(id, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: id !== null && id !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listGroupYearRecaps>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type ListGroupYearRecapsQueryResult = NonNullable<Awaited<ReturnType<typeof listGroupYearRecaps>>>
+export type ListGroupYearRecapsQueryError = unknown
+
+
+/** @summary Year-in-review recaps of the group, newest first */
+export function useListGroupYearRecaps<TData = Awaited<ReturnType<typeof listGroupYearRecaps>>, TError = unknown>(
+ id: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof listGroupYearRecaps>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listGroupYearRecaps>>,
+          TError,
+          Awaited<ReturnType<typeof listGroupYearRecaps>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Year-in-review recaps of the group, newest first */
+export function useListGroupYearRecaps<TData = Awaited<ReturnType<typeof listGroupYearRecaps>>, TError = unknown>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listGroupYearRecaps>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listGroupYearRecaps>>,
+          TError,
+          Awaited<ReturnType<typeof listGroupYearRecaps>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Year-in-review recaps of the group, newest first */
+export function useListGroupYearRecaps<TData = Awaited<ReturnType<typeof listGroupYearRecaps>>, TError = unknown>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listGroupYearRecaps>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Year-in-review recaps of the group, newest first */
+export function useListGroupYearRecaps<TData = Awaited<ReturnType<typeof listGroupYearRecaps>>, TError = unknown>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listGroupYearRecaps>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getListGroupYearRecapsQueryOptions(id,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+export const getGetGroupYearRecapUrl = (id: string,
+    recapId: string,) => {
+
+
+
+
+  return `/v1/groups/${id}/year-recaps/${recapId}`
+}
+
+/**
+ * @summary One year recap with members resolved (former members → nickname null)
+ */
+export const getGroupYearRecap = async (id: string,
+    recapId: string, options?: Parameters<typeof customFetch>[1]): Promise<GroupYearRecap> => {
+
+  return customFetch<GroupYearRecap>(getGetGroupYearRecapUrl(id,recapId),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetGroupYearRecapQueryKey = (id: string,
+    recapId: string,) => {
+    return [
+    `/v1/groups/${id}/year-recaps/${recapId}`
+    ] as const;
+    }
+
+
+export const getGetGroupYearRecapQueryOptions = <TData = Awaited<ReturnType<typeof getGroupYearRecap>>, TError = unknown>(id: string,
+    recapId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getGroupYearRecap>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetGroupYearRecapQueryKey(id,recapId);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getGroupYearRecap>>> = ({ signal }) => getGroupYearRecap(id,recapId, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: id !== null && id !== undefined && recapId !== null && recapId !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getGroupYearRecap>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetGroupYearRecapQueryResult = NonNullable<Awaited<ReturnType<typeof getGroupYearRecap>>>
+export type GetGroupYearRecapQueryError = unknown
+
+
+/** @summary One year recap with members resolved (former members → nickname null) */
+export function useGetGroupYearRecap<TData = Awaited<ReturnType<typeof getGroupYearRecap>>, TError = unknown>(
+ id: string,
+    recapId: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getGroupYearRecap>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getGroupYearRecap>>,
+          TError,
+          Awaited<ReturnType<typeof getGroupYearRecap>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary One year recap with members resolved (former members → nickname null) */
+export function useGetGroupYearRecap<TData = Awaited<ReturnType<typeof getGroupYearRecap>>, TError = unknown>(
+ id: string,
+    recapId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getGroupYearRecap>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getGroupYearRecap>>,
+          TError,
+          Awaited<ReturnType<typeof getGroupYearRecap>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary One year recap with members resolved (former members → nickname null) */
+export function useGetGroupYearRecap<TData = Awaited<ReturnType<typeof getGroupYearRecap>>, TError = unknown>(
+ id: string,
+    recapId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getGroupYearRecap>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary One year recap with members resolved (former members → nickname null) */
+export function useGetGroupYearRecap<TData = Awaited<ReturnType<typeof getGroupYearRecap>>, TError = unknown>(
+ id: string,
+    recapId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getGroupYearRecap>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetGroupYearRecapQueryOptions(id,recapId,options)
 
   const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 

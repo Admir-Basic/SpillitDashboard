@@ -11,6 +11,8 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 
 import { isApiError } from '@/api/client';
+import type { AdminCoinReason, AdminQuestionType } from '@/api/generated/model';
+import { QUESTION_TYPES } from '@/components/admin/questions/question-types';
 import { errorMessage } from '@/components/admin/states';
 import { StatusBadge, type BadgeTone } from '@/components/admin/status-badge';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
@@ -281,11 +283,43 @@ export function humanize(value: string): string {
   return s.charAt(0).toUpperCase() + s.slice(1);
 }
 
-/** Question source badge text: `Pack · slug`, `Quick game` (asked in a quick game round, PLAN §3.7), else humanized. */
+/**
+ * Question source badge text: `Pack · slug`, `Quick game` (asked in a quick game round, PLAN §3.7),
+ * `AI` (written by AI for the group, PLAN §3.15), else humanized.
+ */
 export function questionSourceLabel(source: string, packSlug?: string | null): string {
   if (source === 'PACK' && packSlug) return `Pack · ${packSlug}`;
   if (source === 'QUICK') return packSlug ? `Quick game · ${packSlug}` : 'Quick game';
+  if (source === 'AI') return 'AI';
   return humanize(source);
+}
+
+/** Ledger reason of a single coin transaction; exhaustive so new backend reasons fail typecheck. */
+const COIN_REASON_LABELS: Record<AdminCoinReason, string> = {
+  FIRST_ANSWER_OF_DAY: 'First answer of the day',
+  ANSWER: 'Answer',
+  REWARDED_AD: 'Rewarded ad',
+  REFERRAL: 'Referral',
+  STREAK_BONUS: 'Streak bonus',
+  PROMO_CODE: 'Promo code',
+  IAP_PURCHASE: 'Store purchase',
+  IAP_REFUND: 'Store refund',
+  CUSTOM_QUESTION: 'Custom question',
+  PACK_UNLOCK: 'Pack unlock',
+  STREAK_SAVE: 'Streak save',
+  ADMIN_ADJUSTMENT: 'Admin adjustment',
+  PREDICTION: 'Outcome prediction',
+  PHOTO_WIN: 'Photo challenge win',
+  AI_QUESTIONS: 'AI questions',
+};
+
+export function coinReasonLabel(reason: string): string {
+  return COIN_REASON_LABELS[reason as AdminCoinReason] ?? humanize(reason);
+}
+
+/** Question type text: the label from `QUESTION_TYPES` (e.g. WRITE → "Written answer"), else humanized (e.g. CUSTOM). */
+export function questionTypeLabel(type: string): string {
+  return type in QUESTION_TYPES ? QUESTION_TYPES[type as AdminQuestionType].label : humanize(type);
 }
 
 export function shortId(id: string): string {

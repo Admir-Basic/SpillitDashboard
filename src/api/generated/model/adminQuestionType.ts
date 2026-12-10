@@ -20,4 +20,5 @@ export const AdminQuestionType = {
   ROLE: 'ROLE',
   TEAM_2V2: 'TEAM_2V2',
   TEAMS: 'TEAMS',
+  WRITE: 'WRITE',
 } as const;

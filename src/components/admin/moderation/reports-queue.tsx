@@ -25,6 +25,7 @@ const TARGET_OPTIONS = [
   { value: 'MESSAGE', label: 'Messages' },
   { value: 'QUESTION', label: 'Questions' },
   { value: 'PHOTO', label: 'Photos' },
+  { value: 'ANSWER', label: 'Written answers' },
   { value: 'USER', label: 'Users' },
   { value: 'GROUP', label: 'Groups' },
 ] as const satisfies readonly { value: AdminListReportsTargetType; label: string }[];

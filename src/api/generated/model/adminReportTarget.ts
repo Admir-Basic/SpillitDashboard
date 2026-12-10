@@ -5,6 +5,7 @@
  * Spillit backend API. Source of truth for spillit-mobile and spillit-dashboard (orval).
  * OpenAPI spec version: 1
  */
+import type { AdminReportTargetAnswer } from './adminReportTargetAnswer';
 import type { AdminReportTargetGroup } from './adminReportTargetGroup';
 import type { AdminReportTargetMessage } from './adminReportTargetMessage';
 import type { AdminReportTargetPhoto } from './adminReportTargetPhoto';
@@ -25,4 +26,6 @@ export interface AdminReportTarget {
   question: AdminReportTargetQuestion;
   /** @nullable */
   photo: AdminReportTargetPhoto;
+  /** @nullable */
+  answer?: AdminReportTargetAnswer;
 }

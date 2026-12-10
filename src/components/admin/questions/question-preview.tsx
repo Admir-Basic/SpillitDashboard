@@ -95,7 +95,12 @@ export function QuestionPreview({
               {rendered?.text ?? (query.isPending ? '…' : template.text[locale] || template.text.en)}
             </p>
           </div>
-          {rendered ? (
+          {template.type === 'WRITE' ? (
+            <p className="rounded-input bg-surface-alt px-3 py-2.5 text-sm text-text-muted">
+              ✍️ Each member types a short answer — no options.
+            </p>
+          ) : null}
+          {rendered && rendered.options.length > 0 ? (
             <ul className="flex flex-col gap-1.5">
               {rendered.options.map((option, i) => (
                 <PreviewOption key={`${option.key}-${i}`} option={option} index={i} />

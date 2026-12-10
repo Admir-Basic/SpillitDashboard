@@ -99,7 +99,7 @@ export const SECTION_INFO: Record<string, { title: string; description: string }
   limits: {
     title: 'Limits',
     description:
-      'Group sizes, text lengths, cooldowns, reminder timing, the free daily pack size, quick game caps, and the weekly awards / photo challenge schedule.',
+      'Group sizes, text lengths (incl. written answers), cooldowns, reminder timing, the free daily pack size, quick game caps, AI question batches, and the weekly awards / photo challenge schedule.',
   },
   premium: { title: 'Premium', description: 'Perks of premium profiles and groups.' },
   store: {
@@ -205,5 +205,56 @@ export const FIELD_INFO: Record<string, FieldInfo> = {
   'features.quickGame': {
     label: 'Quick game',
     hint: 'Shows the quick game (live rounds from Party packs) in the app.',
+  },
+  'prices.aiQuestions': {
+    label: 'AI questions (per batch)',
+    hint: 'Coins a group admin pays for one confirmed batch of AI-written questions about the group. Premium groups get the first batch each week free; failed batches cost nothing.',
+    min: 0,
+    integer: true,
+  },
+  'limits.writeAnswerMaxLength': {
+    label: 'Written answer max length',
+    hint: 'Maximum characters of an answer to a written-answer (WRITE) question.',
+    min: 20,
+    max: 300,
+    integer: true,
+  },
+  'limits.aiQuestionsPerBatch': {
+    label: 'AI questions per batch',
+    hint: 'How many questions the AI writes in one batch (the admin can drop some before confirming).',
+    min: 3,
+    max: 10,
+    integer: true,
+  },
+  'limits.aiGenerationsPerWeek': {
+    label: 'AI batches per group per week',
+    hint: 'Successful AI batches a group can generate in any 7 days. 0 = AI questions effectively off.',
+    min: 0,
+    max: 14,
+    integer: true,
+  },
+  'features.writeAnswers': {
+    label: 'Written answers',
+    hint: 'WRITE questions (everyone types a short answer). Off = the daily dispatcher stops picking them; already open ones keep working.',
+  },
+  'features.aiQuestions': {
+    label: 'AI questions about your group',
+    hint: 'Group admins can generate questions about their group with AI. Needs ANTHROPIC_API_KEY on the server — without it the app always gets false, whatever is set here.',
+  },
+  'features.yearRecap': {
+    label: 'Year in review',
+    hint: 'Yearly recap on 1 January (stories + share image) for groups with enough closed questions.',
+  },
+  'features.tvScreen': {
+    label: 'TV screen',
+    hint: 'Hosts can show a quick game on a TV / big screen (web page with QR for guests). Needs guests on in that game.',
+  },
+  'features.rivalries': {
+    label: 'Rivals & pairs',
+    hint: 'Pair of the week, biggest fan and rivals in the weekly awards, and “agrees most with” on your own member card.',
+  },
+  'features.widgets': {
+    label: 'Home screen widget',
+    hint: 'iOS / Android “question of the day” widget data. Off = the widget shows no groups.',
   },
 };

@@ -91,6 +91,21 @@ export type AppConfigLimits = {
      * @minimum -9007199254740991
      * @maximum 9007199254740991
      */
+  writeAnswerMaxLength: number;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  aiQuestionsPerBatch: number;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  aiGenerationsPerWeek: number;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
   weeklyAwardsHour: number;
   /**
      * @minimum -9007199254740991

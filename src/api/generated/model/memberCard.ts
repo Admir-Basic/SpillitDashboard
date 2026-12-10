@@ -5,6 +5,7 @@
  * Spillit backend API. Source of truth for spillit-mobile and spillit-dashboard (orval).
  * OpenAPI spec version: 1
  */
+import type { MemberCardAgreement } from './memberCardAgreement';
 import type { MemberCardMember } from './memberCardMember';
 import type { MemberCardStats } from './memberCardStats';
 import type { MemberCardTopWin } from './memberCardTopWin';
@@ -15,4 +16,6 @@ export interface MemberCard {
   stats: MemberCardStats;
   topWins: MemberCardTopWin[];
   titles: MemberTitleKey[];
+  /** @nullable */
+  agreesWith?: MemberCardAgreement[] | null;
 }

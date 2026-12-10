@@ -15,4 +15,5 @@ export const AdminListReportsTargetType = {
   QUESTION: 'QUESTION',
   GROUP: 'GROUP',
   PHOTO: 'PHOTO',
+  ANSWER: 'ANSWER',
 } as const;

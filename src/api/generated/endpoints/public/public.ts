@@ -28,7 +28,8 @@ import type {
   PublicInvitePreview,
   PublicQuickGamePreview,
   PublicSupportRequest,
-  PublicSupportResult
+  PublicSupportResult,
+  QuickScreenState
 } from '../../model';
 
 import { customFetch } from '../../../client';
@@ -72,6 +73,106 @@ const withQueryKey = <T extends object, K>(query: T, queryKey: K): T & { queryKe
   }
   return result;
 };
+
+export const getGetPublicQuickScreenUrl = (code: string,) => {
+
+
+
+
+  return `/v1/public/quick/${code}/screen`
+}
+
+/**
+ * @summary Spectator (TV) screen of a quick game with the guest link on: players, current question, results once closed, summary
+ */
+export const getPublicQuickScreen = async (code: string, options?: Parameters<typeof customFetch>[1]): Promise<QuickScreenState> => {
+
+  return customFetch<QuickScreenState>(getGetPublicQuickScreenUrl(code),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetPublicQuickScreenQueryKey = (code: string,) => {
+    return [
+    `/v1/public/quick/${code}/screen`
+    ] as const;
+    }
+
+
+export const getGetPublicQuickScreenQueryOptions = <TData = Awaited<ReturnType<typeof getPublicQuickScreen>>, TError = unknown>(code: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPublicQuickScreen>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetPublicQuickScreenQueryKey(code);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getPublicQuickScreen>>> = ({ signal }) => getPublicQuickScreen(code, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: code !== null && code !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getPublicQuickScreen>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetPublicQuickScreenQueryResult = NonNullable<Awaited<ReturnType<typeof getPublicQuickScreen>>>
+export type GetPublicQuickScreenQueryError = unknown
+
+
+/** @summary Spectator (TV) screen of a quick game with the guest link on: players, current question, results once closed, summary */
+export function useGetPublicQuickScreen<TData = Awaited<ReturnType<typeof getPublicQuickScreen>>, TError = unknown>(
+ code: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPublicQuickScreen>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getPublicQuickScreen>>,
+          TError,
+          Awaited<ReturnType<typeof getPublicQuickScreen>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Spectator (TV) screen of a quick game with the guest link on: players, current question, results once closed, summary */
+export function useGetPublicQuickScreen<TData = Awaited<ReturnType<typeof getPublicQuickScreen>>, TError = unknown>(
+ code: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPublicQuickScreen>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getPublicQuickScreen>>,
+          TError,
+          Awaited<ReturnType<typeof getPublicQuickScreen>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Spectator (TV) screen of a quick game with the guest link on: players, current question, results once closed, summary */
+export function useGetPublicQuickScreen<TData = Awaited<ReturnType<typeof getPublicQuickScreen>>, TError = unknown>(
+ code: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPublicQuickScreen>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Spectator (TV) screen of a quick game with the guest link on: players, current question, results once closed, summary */
+export function useGetPublicQuickScreen<TData = Awaited<ReturnType<typeof getPublicQuickScreen>>, TError = unknown>(
+ code: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPublicQuickScreen>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetPublicQuickScreenQueryOptions(code,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
 
 export const getGetPublicInviteUrl = (code: string,) => {
 

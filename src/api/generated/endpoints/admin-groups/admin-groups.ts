@@ -27,6 +27,8 @@ import type {
 import type {
   AdminGenerateAwardsResult,
   AdminGenerateRecapResult,
+  AdminGenerateYearRecapRequest,
+  AdminGenerateYearRecapResult,
   AdminGrantPackRequest,
   AdminGrantPackResult,
   AdminGroupDetail,
@@ -568,4 +570,76 @@ export const useAdminGenerateGroupAwards = <TError = unknown,
         TContext
       > => {
       return useMutation(getAdminGenerateGroupAwardsMutationOptions(options), queryClient);
+    }
+    export const getAdminGenerateGroupYearRecapUrl = (groupId: string,) => {
+
+
+
+
+  return `/v1/admin/groups/${groupId}/year-recap`
+}
+
+/**
+ * @summary Generate the year-in-review recap of a group for a year and push it
+ */
+export const adminGenerateGroupYearRecap = async (groupId: string,
+    adminGenerateYearRecapRequest: AdminGenerateYearRecapRequest, options?: Parameters<typeof customFetch>[1]): Promise<AdminGenerateYearRecapResult> => {
+
+  return customFetch<AdminGenerateYearRecapResult>(getAdminGenerateGroupYearRecapUrl(groupId),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(adminGenerateYearRecapRequest)
+  }
+);}
+
+
+
+
+
+export const getAdminGenerateGroupYearRecapMutationKey = () => ['adminGenerateGroupYearRecap'] as const;
+
+export const getAdminGenerateGroupYearRecapMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof adminGenerateGroupYearRecap>>, TError,AdminGenerateGroupYearRecapMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof adminGenerateGroupYearRecap>>, TError,AdminGenerateGroupYearRecapMutationVariables, TContext> => {
+
+const mutationKey = getAdminGenerateGroupYearRecapMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof adminGenerateGroupYearRecap>>, AdminGenerateGroupYearRecapMutationVariables> = (props) => {
+          const {groupId,data} = props ?? {};
+
+          return  adminGenerateGroupYearRecap(groupId,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type AdminGenerateGroupYearRecapMutationResult = NonNullable<Awaited<ReturnType<typeof adminGenerateGroupYearRecap>>>
+    export type AdminGenerateGroupYearRecapMutationBody = AdminGenerateYearRecapRequest
+    export type AdminGenerateGroupYearRecapMutationError = unknown
+    export type AdminGenerateGroupYearRecapMutationVariables = {groupId: string;data: AdminGenerateYearRecapRequest}
+
+    /** @summary Generate the year-in-review recap of a group for a year and push it */
+export const useAdminGenerateGroupYearRecap = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof adminGenerateGroupYearRecap>>, TError,AdminGenerateGroupYearRecapMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof adminGenerateGroupYearRecap>>,
+        TError,
+        AdminGenerateGroupYearRecapMutationVariables,
+        TContext
+      > => {
+      return useMutation(getAdminGenerateGroupYearRecapMutationOptions(options), queryClient);
     }

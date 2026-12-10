@@ -149,7 +149,26 @@ export const QUESTION_TYPES: Record<AdminQuestionType, QuestionTypeMeta> = {
     usesAllowSelf: false,
     tone: 'success',
   },
+  WRITE: {
+    label: 'Written answer',
+    description: 'Everyone types a short answer — no options. Never played in a quick game.',
+    example: 'Describe this group in three words.',
+    options: null,
+    requiredPlaceholders: [],
+    optionalPlaceholders: [],
+    defaultMinMembers: 3,
+    defaultWeight: 1,
+    usesAllowSelf: false,
+    tone: 'neutral',
+  },
 };
+
+/** WRITE (PLAN §3.14) is never played in a quick game — the backend rejects it in a QUICK pack. */
+export function typeAllowedInPack(type: AdminQuestionType, packMode: string | null | undefined): boolean {
+  return !(type === 'WRITE' && packMode === 'QUICK');
+}
+
+export const WRITE_IN_QUICK_HINT = 'Written answers are never played in a quick game, so a QUICK pack cannot hold them.';
 
 export const QUESTION_TYPE_ORDER: AdminQuestionType[] = [
   'PICK_ONE',
@@ -162,6 +181,7 @@ export const QUESTION_TYPE_ORDER: AdminQuestionType[] = [
   'WOULD_YOU_RATHER',
   'OPTIONS',
   'TEAMS',
+  'WRITE',
 ];
 
 export function minMembersFloor(type: AdminQuestionType): number {

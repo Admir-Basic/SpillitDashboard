@@ -684,6 +684,154 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
       > => {
       return useMutation(getAnswerQuestionMutationOptions(options), queryClient);
     }
+    export const getLikeWrittenAnswerUrl = (id: string,
+    qid: string,
+    answerId: string,) => {
+
+
+
+
+  return `/v1/groups/${id}/questions/${qid}/answers/${answerId}/like`
+}
+
+/**
+ * @summary WRITE question: give my one "best answer" vote to someone else's answer (moves an earlier vote)
+ */
+export const likeWrittenAnswer = async (id: string,
+    qid: string,
+    answerId: string, options?: Parameters<typeof customFetch>[1]): Promise<Question> => {
+
+  return customFetch<Question>(getLikeWrittenAnswerUrl(id,qid,answerId),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+
+
+export const getLikeWrittenAnswerMutationKey = () => ['likeWrittenAnswer'] as const;
+
+export const getLikeWrittenAnswerMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof likeWrittenAnswer>>, TError,LikeWrittenAnswerMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof likeWrittenAnswer>>, TError,LikeWrittenAnswerMutationVariables, TContext> => {
+
+const mutationKey = getLikeWrittenAnswerMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof likeWrittenAnswer>>, LikeWrittenAnswerMutationVariables> = (props) => {
+          const {id,qid,answerId} = props ?? {};
+
+          return  likeWrittenAnswer(id,qid,answerId,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type LikeWrittenAnswerMutationResult = NonNullable<Awaited<ReturnType<typeof likeWrittenAnswer>>>
+
+    export type LikeWrittenAnswerMutationError = unknown
+    export type LikeWrittenAnswerMutationVariables = {id: string;qid: string;answerId: string}
+
+    /** @summary WRITE question: give my one "best answer" vote to someone else's answer (moves an earlier vote) */
+export const useLikeWrittenAnswer = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof likeWrittenAnswer>>, TError,LikeWrittenAnswerMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof likeWrittenAnswer>>,
+        TError,
+        LikeWrittenAnswerMutationVariables,
+        TContext
+      > => {
+      return useMutation(getLikeWrittenAnswerMutationOptions(options), queryClient);
+    }
+    export const getUnlikeWrittenAnswerUrl = (id: string,
+    qid: string,) => {
+
+
+
+
+  return `/v1/groups/${id}/questions/${qid}/answers/like`
+}
+
+/**
+ * @summary WRITE question: take my "best answer" vote back
+ */
+export const unlikeWrittenAnswer = async (id: string,
+    qid: string, options?: Parameters<typeof customFetch>[1]): Promise<Question> => {
+
+  return customFetch<Question>(getUnlikeWrittenAnswerUrl(id,qid),
+  {
+    ...options,
+    method: 'DELETE'
+
+
+  }
+);}
+
+
+
+
+
+export const getUnlikeWrittenAnswerMutationKey = () => ['unlikeWrittenAnswer'] as const;
+
+export const getUnlikeWrittenAnswerMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof unlikeWrittenAnswer>>, TError,UnlikeWrittenAnswerMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof unlikeWrittenAnswer>>, TError,UnlikeWrittenAnswerMutationVariables, TContext> => {
+
+const mutationKey = getUnlikeWrittenAnswerMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof unlikeWrittenAnswer>>, UnlikeWrittenAnswerMutationVariables> = (props) => {
+          const {id,qid} = props ?? {};
+
+          return  unlikeWrittenAnswer(id,qid,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type UnlikeWrittenAnswerMutationResult = NonNullable<Awaited<ReturnType<typeof unlikeWrittenAnswer>>>
+
+    export type UnlikeWrittenAnswerMutationError = unknown
+    export type UnlikeWrittenAnswerMutationVariables = {id: string;qid: string}
+
+    /** @summary WRITE question: take my "best answer" vote back */
+export const useUnlikeWrittenAnswer = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof unlikeWrittenAnswer>>, TError,UnlikeWrittenAnswerMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof unlikeWrittenAnswer>>,
+        TError,
+        UnlikeWrittenAnswerMutationVariables,
+        TContext
+      > => {
+      return useMutation(getUnlikeWrittenAnswerMutationOptions(options), queryClient);
+    }
     export const getRateQuestionUrl = (id: string,
     qid: string,) => {
 

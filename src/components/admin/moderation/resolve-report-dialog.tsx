@@ -25,7 +25,9 @@ export function ResolveReportDialog({ report }: { report: AdminReportItem }) {
   const ban = banTarget(report);
   const others = Math.max(0, report.openReportsOnTarget - 1);
   const removeLabel = deleteLabel(report);
-  const alreadyRemoved = report.targetType === 'PHOTO' && report.target.photo?.removed === true;
+  const alreadyRemoved =
+    (report.targetType === 'PHOTO' && report.target.photo?.removed === true) ||
+    (report.targetType === 'ANSWER' && report.target.answer?.removed === true);
   const options: { value: AdminResolveReportRequestAction; title: string; description: string; disabled?: boolean; danger?: boolean }[] = [
     { value: 'DISMISS', title: 'Dismiss', description: 'Nothing wrong here — close the report without action.' },
     {

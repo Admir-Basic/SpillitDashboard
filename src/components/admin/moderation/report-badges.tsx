@@ -1,4 +1,4 @@
-import { Flag, Image as ImageIcon, MessageSquare, MessageSquareText, User, UsersRound } from 'lucide-react';
+import { Flag, Image as ImageIcon, MessageSquare, MessageSquareText, PenLine, User, UsersRound } from 'lucide-react';
 
 import { StatusBadge, type BadgeTone } from '@/components/admin/status-badge';
 import { humanize } from '@/components/admin/users/common';
@@ -9,6 +9,7 @@ const TARGET: Record<string, { label: string; tone: BadgeTone; icon: typeof Flag
   QUESTION: { label: 'Question', tone: 'warning', icon: MessageSquareText },
   GROUP: { label: 'Group', tone: 'pink', icon: UsersRound },
   PHOTO: { label: 'Photo', tone: 'success', icon: ImageIcon },
+  ANSWER: { label: 'Answer', tone: 'danger', icon: PenLine },
 };
 
 export function TargetTypeBadge({ type }: { type: string }) {

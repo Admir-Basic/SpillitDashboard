@@ -23,6 +23,7 @@ import {
   DetailSkeleton,
   EntityLink,
   Facts,
+  coinReasonLabel,
   humanize,
   IdText,
   PLATFORM_LABELS,
@@ -222,7 +223,7 @@ export function UserDetail({ id }: { id: string }) {
             empty="No coin movements yet."
             columns={[
               { header: 'When', cell: (c) => <DateTime value={c.createdAt} /> },
-              { header: 'Reason', cell: (c) => <span>{humanize(c.reason)}</span> },
+              { header: 'Reason', cell: (c) => <span>{coinReasonLabel(c.reason)}</span> },
               { header: 'Amount', cell: (c) => <CoinDelta amount={c.amount} />, align: 'right' },
               { header: 'Balance', cell: (c) => <Num value={c.balanceAfter} />, align: 'right' },
             ]}

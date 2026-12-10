@@ -15,4 +15,5 @@ export const AdminReportTargetQuestionSource = {
   CUSTOM: 'CUSTOM',
   PINNED: 'PINNED',
   QUICK: 'QUICK',
+  AI: 'AI',
 } as const;

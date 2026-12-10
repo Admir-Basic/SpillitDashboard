@@ -1,7 +1,7 @@
 'use client';
 
 import { useQueryClient } from '@tanstack/react-query';
-import { Gift, Sparkles, Trash2, Trophy } from 'lucide-react';
+import { CalendarRange, Gift, Sparkles, Trash2, Trophy } from 'lucide-react';
 import { useId, useState } from 'react';
 import { toast } from 'sonner';
 
@@ -13,12 +13,14 @@ import {
   useAdminDeleteGroup,
   useAdminGenerateGroupAwards,
   useAdminGenerateGroupRecap,
+  useAdminGenerateGroupYearRecap,
   useAdminGrantGroupPack,
 } from '@/api/generated/endpoints/admin-groups/admin-groups';
 import type { AdminGroupDetail } from '@/api/generated/model';
 import { ConfirmDialog } from '@/components/admin/confirm-dialog';
 import { RoleGate } from '@/components/admin/role-gate';
 import { Button } from '@/components/ui/button';
+import { Checkbox } from '@/components/ui/checkbox';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -44,6 +46,7 @@ export function GroupActions({ detail }: { detail: AdminGroupDetail }) {
       <RoleGate roles={['ADMIN']}>
         <GenerateRecapAction groupId={detail.group.id} name={detail.group.name} />
         <GenerateAwardsAction groupId={detail.group.id} name={detail.group.name} />
+        <GenerateYearRecapAction groupId={detail.group.id} name={detail.group.name} />
       </RoleGate>
       <DeleteGroupAction groupId={detail.group.id} name={detail.group.name} memberCount={detail.group.memberCount} />
     </>
@@ -210,6 +213,65 @@ function GenerateAwardsAction({ groupId, name }: { groupId: string; name: string
         }
       }}
     />
+  );
+}
+
+// ───────────────────────────── Year recap ─────────────────────────────
+
+const MIN_RECAP_YEAR = 2020;
+
+function GenerateYearRecapAction({ groupId, name }: { groupId: string; name: string }) {
+  const ids = useId();
+  const currentYear = new Date().getUTCFullYear();
+  const [year, setYear] = useState(String(currentYear));
+  const [notify, setNotify] = useState(false);
+  const mutation = useAdminGenerateGroupYearRecap();
+  const parsed = Number(year);
+  const validYear = Number.isInteger(parsed) && parsed >= MIN_RECAP_YEAR && parsed <= currentYear;
+
+  return (
+    <FormDialog
+      trigger={
+        <Button variant="outline">
+          <CalendarRange aria-hidden />
+          Generate year recap
+        </Button>
+      }
+      title={`Generate the year recap for “${name}”`}
+      description="Builds the year in review (1 Jan – 31 Dec, group time) from the closed questions of that year right away — one question with votes is enough. Running it again recomputes the same recap in place. Saved in the audit log."
+      submitLabel="Generate year recap"
+      canSubmit={validYear}
+      onClosed={() => {
+        setYear(String(currentYear));
+        setNotify(false);
+      }}
+      errorOverrides={{ INVALID_STATE: `Nothing to recap: no closed questions with votes in ${year}.` }}
+      onSubmit={async () => {
+        const result = await mutation.mutateAsync({ groupId, data: { year: parsed, notify } });
+        toast.success(`Year recap ${result.year} generated`, {
+          description: `Recap ${result.recapId.slice(0, 8)} · ${
+            notify ? `push sent to ${result.pushedTo} member${result.pushedTo === 1 ? '' : 's'}` : 'no push sent'
+          }`,
+        });
+      }}
+    >
+      <Field label="Year" htmlFor={`${ids}-year`} hint={`${MIN_RECAP_YEAR}–${currentYear}.`}>
+        <Input
+          id={`${ids}-year`}
+          type="number"
+          min={MIN_RECAP_YEAR}
+          max={currentYear}
+          step={1}
+          value={year}
+          onChange={(e) => setYear(e.target.value)}
+          className="w-32"
+        />
+      </Field>
+      <label htmlFor={`${ids}-notify`} className="flex items-center gap-2 text-sm">
+        <Checkbox id={`${ids}-notify`} checked={notify} onCheckedChange={(checked) => setNotify(Boolean(checked))} />
+        Send the “year recap” push to every member
+      </label>
+    </FormDialog>
   );
 }
 

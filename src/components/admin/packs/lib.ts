@@ -30,7 +30,7 @@ export const AGE_RATING_SHORT: Record<AdminAgeRating, string> = { ALL: 'All', AG
 export const PACK_MODE_LABELS: Record<AdminPackMode, string> = { DAILY: 'Daily', QUICK: 'Quick game' };
 
 export const PACK_MODE_HINT =
-  'Daily: each unlock opens a question slot that draws a few questions per day. Quick game: a "Party" pack played only in live quick game rounds — bought once per group, replayable, never a daily slot.';
+  'Daily: each unlock opens a question slot that draws a few questions per day. Quick game: a "Party" pack played only in live quick game rounds — bought once per group, replayable, never a daily slot. A quick game pack cannot hold written-answer (WRITE) questions.';
 
 export type FieldIssue = { path: string; message: string };
 
@@ -70,8 +70,12 @@ export function contentErrorMessage(error: unknown): string {
         return `${error.message}. Pick a different slug / key.`;
       case 'INVALID_STATE':
         return error.message;
-      case 'INVALID_CHOICE':
-        return apiIssues(error).length ? 'Some fields are invalid — see the highlighted issues.' : error.message;
+      case 'INVALID_CHOICE': {
+        const issues = apiIssues(error);
+        // A single issue is shown as-is — e.g. WRITE in a QUICK pack (bulk move has no form to highlight it in).
+        if (issues.length === 1) return issues[0]!.message;
+        return issues.length ? 'Some fields are invalid — see the highlighted issues.' : error.message;
+      }
       case 'IMPORT_INVALID':
         return error.message;
       case 'FORBIDDEN_ROLE':

@@ -15,4 +15,5 @@ export const CreateReportRequestTargetType = {
   QUESTION: 'QUESTION',
   GROUP: 'GROUP',
   PHOTO: 'PHOTO',
+  ANSWER: 'ANSWER',
 } as const;

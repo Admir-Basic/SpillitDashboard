@@ -31,7 +31,8 @@ const MAX_CONTENT = 2_000_000;
 const CSV_SAMPLE = `type,text_en,text_bs,options,isAnonymous,minMembers,ageRating,weight,tone
 PICK_ONE,Who would forget their own birthday?,Ko bi zaboravio vlastiti rođendan?,,,,,,MILD
 DUEL_1V1,{A} vs {B}: who parks better?,{A} protiv {B}: ko bolje parkira?,,,,,,
-YES_NO,Have you ever faked being busy?,Jesi li ikad glumio da si zauzet?,,true,,,,SPICY`;
+YES_NO,Have you ever faked being busy?,Jesi li ikad glumio da si zauzet?,,true,,,,SPICY
+WRITE,Describe this group in three words.,Opiši ovu grupu u tri riječi.,,,,,,MILD`;
 
 const JSON_SAMPLE = `[
   { "type": "PICK_ONE", "tone": "MILD", "text": { "en": "Who would cry at a cartoon?", "bs": "Ko bi zaplakao na crtanom filmu?" } },
@@ -329,13 +330,23 @@ export function ImportExportTab({ pack }: { pack: AdminPackDetail }) {
               Placeholders: <code className="font-mono">{'{A}'}</code> <code className="font-mono">{'{B}'}</code> for 1 vs 1,{' '}
               <code className="font-mono">{'{X}'}</code> for Predict. Teams need exactly 2 team options and 4+ members.
             </p>
+            <p className="text-text-muted">
+              <span className="font-semibold text-text">Written answer</span>: type <code className="font-mono text-xs">WRITE</code>, no
+              options (leave the CSV <code className="font-mono text-xs">options</code> column empty / omit{' '}
+              <code className="font-mono text-xs">options</code> in JSON).
+              {pack.mode === 'QUICK' ? (
+                <span className="text-danger"> This is a quick game pack — WRITE rows are rejected here.</span>
+              ) : (
+                <> Not allowed in quick game (QUICK) packs.</>
+              )}
+            </p>
             <div className="flex flex-wrap gap-2">
               <Button
                 variant="ghost"
                 size="sm"
                 onClick={() => {
                   setFormat('csv');
-                  setContent(CSV_SAMPLE);
+                  setContent(pack.mode === 'QUICK' ? CSV_SAMPLE.split('\n').filter((l) => !l.startsWith('WRITE,')).join('\n') : CSV_SAMPLE);
                   setFileName(null);
                 }}
               >

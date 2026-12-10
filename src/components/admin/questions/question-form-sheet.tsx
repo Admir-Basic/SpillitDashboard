@@ -46,7 +46,15 @@ import { Textarea } from '@/components/ui/textarea';
 import { cn } from '@/lib/utils';
 import { RatingValue } from './question-bits';
 import { QuestionPreview, useQuestionPreview } from './question-preview';
-import { minMembersFloor, QUESTION_TONE_ORDER, QUESTION_TONES, QUESTION_TYPE_ORDER, QUESTION_TYPES } from './question-types';
+import {
+  minMembersFloor,
+  QUESTION_TONE_ORDER,
+  QUESTION_TONES,
+  QUESTION_TYPE_ORDER,
+  QUESTION_TYPES,
+  typeAllowedInPack,
+  WRITE_IN_QUICK_HINT,
+} from './question-types';
 
 type LocaleText = Record<Locale, string>;
 type OptionDraft = { uid: string; key: string; keyTouched: boolean; emoji: string; label: LocaleText };
@@ -168,8 +176,9 @@ function toRequest(d: QuestionDraft): AdminCreateQuestionRequest {
 }
 
 /** Field checks the backend would also do; the per-type rules come back from the live preview. */
-function localIssues(d: QuestionDraft): FieldIssue[] {
+function localIssues(d: QuestionDraft, packMode: AdminPackDetail['mode']): FieldIssue[] {
   const issues: FieldIssue[] = [];
+  if (!typeAllowedInPack(d.type, packMode)) issues.push({ path: 'type', message: WRITE_IN_QUICK_HINT });
   if (!d.text.en.trim()) issues.push({ path: 'text.en', message: 'The English text is required' });
   const rule = QUESTION_TYPES[d.type].options;
   if (rule) {
@@ -322,7 +331,7 @@ function QuestionForm({ pack, question, onClose }: { pack: AdminPackDetail; ques
     e.preventDefault();
     create.reset();
     update.reset();
-    const found = localIssues(draft);
+    const found = localIssues(draft, pack.mode);
     setSubmitIssues(found);
     if (found.length) {
       const bad = found.find((i) => i.path.endsWith('.bs')) ? 'bs' : 'en';
@@ -369,24 +378,41 @@ function QuestionForm({ pack, question, onClose }: { pack: AdminPackDetail; ques
 
       <div className="grid flex-1 gap-8 px-6 py-6 lg:grid-cols-[minmax(0,1fr)_24rem]">
         <div className="flex min-w-0 flex-col gap-5">
-          <Field label="Type" hint={meta.description}>
+          <Field
+            label="Type"
+            issues={field('type')}
+            hint={
+              pack.mode === 'QUICK' ? (
+                <>
+                  {meta.description} <span className="text-text-muted">· {WRITE_IN_QUICK_HINT}</span>
+                </>
+              ) : (
+                meta.description
+              )
+            }
+          >
             <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-5">
-              {QUESTION_TYPE_ORDER.map((type) => (
-                <button
-                  key={type}
-                  type="button"
-                  onClick={() => changeType(type)}
-                  aria-pressed={draft.type === type}
-                  className={cn(
-                    'rounded-input border px-2 py-2 text-xs font-semibold transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring',
-                    draft.type === type
-                      ? 'border-primary bg-primary-soft text-primary-text'
-                      : 'border-border bg-surface text-text-muted hover:text-text',
-                  )}
-                >
-                  {QUESTION_TYPES[type].label}
-                </button>
-              ))}
+              {QUESTION_TYPE_ORDER.map((type) => {
+                const blocked = !typeAllowedInPack(type, pack.mode) && draft.type !== type;
+                return (
+                  <button
+                    key={type}
+                    type="button"
+                    onClick={() => changeType(type)}
+                    aria-pressed={draft.type === type}
+                    disabled={blocked}
+                    title={blocked ? WRITE_IN_QUICK_HINT : undefined}
+                    className={cn(
+                      'rounded-input border px-2 py-2 text-xs font-semibold transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-40',
+                      draft.type === type
+                        ? 'border-primary bg-primary-soft text-primary-text'
+                        : 'border-border bg-surface text-text-muted hover:text-text',
+                    )}
+                  >
+                    {QUESTION_TYPES[type].label}
+                  </button>
+                );
+              })}
             </div>
           </Field>
 
@@ -534,6 +560,12 @@ function QuestionForm({ pack, question, onClose }: { pack: AdminPackDetail; ques
                 </div>
               )}
             </Field>
+          ) : draft.type === 'WRITE' ? (
+            <p className="rounded-input bg-surface-alt/60 px-3 py-2.5 text-sm text-text-muted">
+              Everyone writes a short answer (up to <code className="font-mono text-xs">limits.writeAnswerMaxLength</code> characters, checked
+              against banned words) — no options to set. Answers are revealed after you answer or when the question closes; members can like
+              one answer, the most liked is highlighted. On anonymous questions authors are never shown.
+            </p>
           ) : (
             <p className="rounded-input bg-surface-alt/60 px-3 py-2.5 text-sm text-text-muted">
               Members of the group are the answers

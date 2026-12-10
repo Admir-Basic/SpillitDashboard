@@ -10,6 +10,7 @@ export * from './admin-purchases/admin-purchases';
 export * from './admin-stats/admin-stats';
 export * from './admin-support/admin-support';
 export * from './admin-users/admin-users';
+export * from './ai-questions/ai-questions';
 export * from './auth/auth';
 export * from './awards/awards';
 export * from './chat/chat';

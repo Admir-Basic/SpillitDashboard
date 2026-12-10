@@ -81,7 +81,7 @@ export function ReportTargetPreview({ report }: { report: AdminReportItem }) {
         <span className="flex max-w-md flex-col gap-1">
           <span className="line-clamp-3 text-sm font-medium">{q.text}</span>
           <span className="flex flex-wrap items-center gap-1.5 text-xs text-text-muted">
-            <StatusBadge tone={q.source === 'CUSTOM' ? 'pink' : q.source === 'QUICK' ? 'info' : 'neutral'}>
+            <StatusBadge tone={q.source === 'CUSTOM' ? 'pink' : q.source === 'QUICK' ? 'info' : q.source === 'AI' ? 'warning' : 'neutral'}>
               {questionSourceLabel(q.source, q.packSlug)}
             </StatusBadge>
             {q.templateActive === false ? <StatusBadge tone="danger">Deactivated</StatusBadge> : null}
@@ -153,6 +153,41 @@ export function ReportTargetPreview({ report }: { report: AdminReportItem }) {
       );
     }
 
+    case 'ANSWER': {
+      const a = t.answer;
+      if (!a) return null;
+      return (
+        <span className="flex max-w-md flex-col gap-1">
+          <span className="line-clamp-2 text-xs text-text-muted">
+            Q: <span className="font-medium text-text">{a.questionText}</span>
+          </span>
+          {a.removed ? (
+            <span className="text-text-muted italic">Answer removed</span>
+          ) : a.text ? (
+            <span className="line-clamp-3 rounded-input bg-surface-alt px-2.5 py-1.5 text-sm">“{a.text}”</span>
+          ) : (
+            <span className="text-text-muted italic">No text</span>
+          )}
+          <span className="flex flex-wrap items-center gap-1.5 text-xs text-text-muted">
+            {a.removed ? <StatusBadge tone="danger">Removed</StatusBadge> : null}
+            {a.isAnonymous ? (
+              <span title="On anonymous questions members never see who wrote an answer.">
+                <StatusBadge tone="info">Anonymous — members don’t see the author</StatusBadge>
+              </span>
+            ) : null}
+            <span>
+              by <UserLink user={a.author} />
+              {a.authorNickname && a.authorNickname !== a.author.displayName ? ` (“${a.authorNickname}”)` : ''}
+            </span>
+            <InGroup group={t.group} />
+          </span>
+          <span className="text-xs text-text-muted">
+            Written <DateTime value={a.createdAt} />
+          </span>
+        </span>
+      );
+    }
+
     default:
       return <span className="text-text-muted">{t.label ?? report.targetId}</span>;
   }
@@ -176,6 +211,10 @@ export function banTarget(report: AdminReportItem): { ok: true; label: string } 
       return t.photo?.uploader
         ? { ok: true, label: `${t.photo.uploader.displayName || t.photo.uploaderNickname || 'the uploader'} (sent the photo)` }
         : { ok: false, reason: 'The photo has no uploader anymore.' };
+    case 'ANSWER':
+      return t.answer?.author
+        ? { ok: true, label: `${t.answer.author.displayName || t.answer.authorNickname || 'the author'} (wrote the answer)` }
+        : { ok: false, reason: 'The answer has no author anymore.' };
     case 'GROUP':
       return { ok: false, reason: 'A group has no single user to ban — delete the group or ban a member.' };
     default:
@@ -200,6 +239,10 @@ export function deleteEffect(report: AdminReportItem): string {
       return report.target.photo?.removed
         ? 'The photo is already removed — nothing more to delete.'
         : 'Removes the photo from the photo challenge for everyone (the image is deleted; votes for it no longer count).';
+    case 'ANSWER':
+      return report.target.answer?.removed
+        ? 'The answer is already removed — nothing more to delete.'
+        : 'Blanks the answer text for everyone (it shows as “removed”); the answer itself, its likes, coins and streak stay.';
     default:
       return 'Deletes the reported content.';
   }
@@ -210,6 +253,8 @@ export function deleteLabel(report: AdminReportItem): string {
   switch (report.targetType) {
     case 'PHOTO':
       return 'Remove photo';
+    case 'ANSWER':
+      return 'Remove answer';
     case 'MESSAGE':
       return 'Delete message';
     case 'QUESTION':

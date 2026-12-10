@@ -5,6 +5,7 @@
  * Spillit backend API. Source of truth for spillit-mobile and spillit-dashboard (orval).
  * OpenAPI spec version: 1
  */
+import type { AdminEconomyStatsAi } from './adminEconomyStatsAi';
 import type { AdminEconomyStatsBalances } from './adminEconomyStatsBalances';
 import type { AdminEconomyStatsByReasonItem } from './adminEconomyStatsByReasonItem';
 import type { AdminEconomyStatsRewardedAdsItem } from './adminEconomyStatsRewardedAdsItem';
@@ -21,4 +22,5 @@ export interface AdminEconomyStats {
   balances: AdminEconomyStatsBalances;
   topEarners: AdminEconomyStatsTopEarnersItem[];
   rewardedAds: AdminEconomyStatsRewardedAdsItem[];
+  ai?: AdminEconomyStatsAi;
 }

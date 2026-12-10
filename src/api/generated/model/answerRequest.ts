@@ -8,12 +8,13 @@
 
 export interface AnswerRequest {
   /**
-     * @minItems 1
      * @maxItems 30
      * @items.minLength 1
      * @items.maxLength 64
      */
-  choice: string[];
+  choice?: string[];
+  /** @maxLength 2000 */
+  text?: string;
   /**
      * @minLength 1
      * @maxLength 64

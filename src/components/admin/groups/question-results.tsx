@@ -4,13 +4,14 @@ import type { AdminGroupDetailQuestionsItem } from '@/api/generated/model';
 import { CHART_COLORS } from '@/components/admin/chart-card';
 import { DateTime } from '@/components/admin/format';
 import { StatusBadge, StatusValueBadge, type BadgeTone } from '@/components/admin/status-badge';
-import { humanize, QUESTION_STATUS_TONES, questionSourceLabel } from '@/components/admin/users/common';
+import { QUESTION_STATUS_TONES, questionSourceLabel, questionTypeLabel } from '@/components/admin/users/common';
 import { formatNumber } from '@/lib/format';
 
 const SOURCE_TONES: Partial<Record<AdminGroupDetailQuestionsItem['source'], BadgeTone>> = {
   CUSTOM: 'pink',
   PACK: 'primary',
   QUICK: 'info',
+  AI: 'warning',
 };
 
 /** One played question with aggregate per-option counts (never who voted for what). */
@@ -26,7 +27,7 @@ export function QuestionResultCard({ question: q }: { question: AdminGroupDetail
         <StatusBadge tone={SOURCE_TONES[q.source] ?? 'neutral'}>
           {questionSourceLabel(q.source, q.packSlug)}
         </StatusBadge>
-        <StatusBadge>{humanize(q.type)}</StatusBadge>
+        <StatusBadge>{questionTypeLabel(q.type)}</StatusBadge>
         {q.isAnonymous ? <StatusBadge tone="info">Anonymous</StatusBadge> : null}
         <span className="ml-auto flex items-center gap-3 text-text-muted">
           <span className="flex items-center gap-1" title="Answers">
@@ -47,7 +48,9 @@ export function QuestionResultCard({ question: q }: { question: AdminGroupDetail
           <EyeOff className="size-3.5" aria-hidden />
           {q.type === 'TEAMS'
             ? `Team split — ${formatNumber(r.totalVotes)} answers, no per-option results.`
-            : r.totalVotes === 0
+            : q.type === 'WRITE'
+              ? `Written answers — ${formatNumber(r.totalVotes)} so far; the texts are only visible to group members (reported ones in Moderation).`
+              : r.totalVotes === 0
               ? 'No votes yet.'
               : `Hidden — anonymous question below the minimum number of votes (${formatNumber(r.totalVotes)} so far).`}
         </p>

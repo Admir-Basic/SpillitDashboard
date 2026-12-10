@@ -30,4 +30,5 @@ export interface QuestionSummary {
      */
   messagesCount: number;
   author?: MemberLite | null;
+  ai?: boolean;
 }

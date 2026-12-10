@@ -5,7 +5,7 @@ import { ArrowDownToLine, ArrowUpFromLine, Coins, PiggyBank, Scale, Users } from
 import Link from 'next/link';
 
 import { useAdminStatsEconomy } from '@/api/generated/endpoints/admin-stats/admin-stats';
-import type { AdminEconomyStatsByReasonItem, AdminEconomyStatsTopEarnersItem } from '@/api/generated/model';
+import type { AdminCoinReason, AdminEconomyStatsAi, AdminEconomyStatsByReasonItem, AdminEconomyStatsTopEarnersItem } from '@/api/generated/model';
 import { ChartCard } from '@/components/admin/chart-card';
 import { Num } from '@/components/admin/format';
 import { StatCard } from '@/components/admin/stat-card';
@@ -17,7 +17,8 @@ import { formatNumber } from '@/lib/format';
 import type { Period } from './period';
 import { humanize, Panel } from './shared';
 
-const REASON_LABELS: Record<string, string> = {
+/** Exhaustive over the ledger reasons, so a new backend reason fails typecheck instead of showing a raw code. */
+const REASON_LABELS: Record<AdminCoinReason, string> = {
   FIRST_ANSWER_OF_DAY: 'First answer of the day',
   ANSWER: 'Answers',
   REWARDED_AD: 'Rewarded ads',
@@ -32,6 +33,7 @@ const REASON_LABELS: Record<string, string> = {
   ADMIN_ADJUSTMENT: 'Admin adjustments',
   PREDICTION: 'Outcome predictions',
   PHOTO_WIN: 'Photo challenge wins',
+  AI_QUESTIONS: 'AI questions',
 };
 
 export function EconomyTab({ period }: { period: Period }) {
@@ -70,6 +72,8 @@ export function EconomyTab({ period }: { period: Period }) {
         <StatCard label="Coins in circulation" value={<Num value={stats?.balances.total} />} hint="Sum of all balances (now)" icon={Coins} accent="sun" loading={loading} />
         <StatCard label="Users with coins" value={<Num value={stats?.balances.usersWithCoins} />} icon={Users} loading={loading} />
       </div>
+
+      {stats?.ai ? <AiQuestionsCard ai={stats.ai} /> : null}
 
       <Panel title="Issued vs spent by reason" description="Ledger totals per reason in the period (spent = coins taken away).">
         <ReasonTable rows={stats?.byReason} loading={loading} />
@@ -147,6 +151,35 @@ function ReasonTable({ rows, loading }: { rows: AdminEconomyStatsByReasonItem[] 
         </li>
       </ul>
     </div>
+  );
+}
+
+/** AI question generations in the period (PLAN §3.15) — only when the backend sends `ai`. */
+function AiQuestionsCard({ ai }: { ai: AdminEconomyStatsAi }) {
+  const items: { label: string; value: number; className?: string }[] = [
+    { label: 'Generations', value: ai.generations },
+    { label: 'OK', value: ai.ok, className: 'text-accent-text' },
+    { label: 'Failed', value: ai.failed, className: ai.failed > 0 ? 'text-danger' : undefined },
+    { label: 'Rejected', value: ai.rejected, className: ai.rejected > 0 ? 'text-sun-text' : undefined },
+    { label: 'Input tokens', value: ai.inputTokens },
+    { label: 'Output tokens', value: ai.outputTokens },
+  ];
+  return (
+    <Panel
+      title="AI questions"
+      description="Group AI question batches in the period: failed = provider error, rejected = fewer than 3 usable questions. Neither costs coins; spending is under “AI questions” below."
+    >
+      <dl className="grid grid-cols-2 gap-4 sm:grid-cols-3 xl:grid-cols-6">
+        {items.map((item) => (
+          <div key={item.label} className="flex flex-col gap-0.5">
+            <dt className="text-xs text-text-muted">{item.label}</dt>
+            <dd className="font-display text-xl font-bold">
+              <Num value={item.value} className={item.className} />
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </Panel>
   );
 }
 
