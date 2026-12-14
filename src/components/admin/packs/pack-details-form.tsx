@@ -64,7 +64,7 @@ type PackDraft = {
 const SYSTEM_LOCKED = new Set<keyof PackDraft>(['slug', 'mode', 'priceCoins', 'iapProductId', 'isActive', 'questionsPerPurchase']);
 
 /** Starting gradient when a pack has no colors yet (pack colors are content, not theme tokens). */
-const DEFAULT_GRADIENT = ['#7B5CFF', '#FF4FA3'];
+const DEFAULT_GRADIENT = ['#8577CC', '#D9849F'];
 
 const IAP_PATTERN = /^[a-z0-9_.]+$/;
 

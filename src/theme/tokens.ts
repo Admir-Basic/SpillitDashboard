@@ -11,62 +11,62 @@
 
 export const palette = {
   dark: {
-    bg: '#120D24',
-    surface: '#1E1638',
-    surfaceAlt: '#2A2050',
-    border: '#382C6B',
-    primary: '#7B5CFF',
-    primaryDeep: '#5B3BE6',
-    accent: '#C8FF3D',
-    onAccent: '#120D24',
-    pink: '#FF4FA3',
-    sky: '#3DD6FF',
-    sun: '#FFC93D',
-    danger: '#FF5C5C',
-    text: '#F5F2FF',
-    textMuted: '#A99DD3',
+    bg: '#17141F',
+    surface: '#221E2D',
+    surfaceAlt: '#2C2739',
+    border: '#3A3449',
+    primary: '#8577CC',
+    primaryDeep: '#6A5CB0',
+    accent: '#B9CF78',
+    onAccent: '#17141F',
+    pink: '#D9849F',
+    sky: '#77B0C7',
+    sun: '#DDBB6E',
+    danger: '#DB7A72',
+    text: '#F1EEF5',
+    textMuted: '#A7A0B8',
     onDark: '#FFFFFF',
-    onLight: '#120D24',
-    highlight: '#C8FF3D',
-    primarySoft: '#2F2361',
-    accentSoft: '#2B3523',
-    pinkSoft: '#40193F',
-    skySoft: '#173550',
-    sunSoft: '#3D3127',
-    primaryText: '#AE9BFF',
-    accentText: '#C8FF3D',
-    pinkText: '#FF7DBA',
-    skyText: '#6FE0FF',
-    sunText: '#FFD465',
+    onLight: '#17141F',
+    highlight: '#B9CF78',
+    primarySoft: '#2E2942',
+    accentSoft: '#2A2E24',
+    pinkSoft: '#36252E',
+    skySoft: '#1F2E37',
+    sunSoft: '#352F24',
+    primaryText: '#B2A9E2',
+    accentText: '#C2D58C',
+    pinkText: '#E6A5BA',
+    skyText: '#9BC6D7',
+    sunText: '#E4CB91',
   },
   light: {
-    bg: '#F4F1FB',
+    bg: '#F6F4F1',
     surface: '#FFFFFF',
-    surfaceAlt: '#EFEBF8',
-    border: '#E2DBF2',
-    primary: '#6B4BF0',
-    primaryDeep: '#5233D6',
-    accent: '#9BD400',
-    onAccent: '#120D24',
-    pink: '#F03A8F',
-    sky: '#14B3E0',
-    sun: '#F5B400',
-    danger: '#C62F2F',
-    text: '#1B1433',
-    textMuted: '#5F5781',
+    surfaceAlt: '#EFECE7',
+    border: '#E2DDD5',
+    primary: '#6E62AE',
+    primaryDeep: '#594D96',
+    accent: '#A9C066',
+    onAccent: '#1F1C27',
+    pink: '#C9728F',
+    sky: '#5B98B3',
+    sun: '#D4A848',
+    danger: '#B4483F',
+    text: '#221F2A',
+    textMuted: '#655F72',
     onDark: '#FFFFFF',
-    onLight: '#120D24',
-    highlight: '#5636DE',
-    primarySoft: '#ECE6FF',
-    accentSoft: '#EAF7CF',
-    pinkSoft: '#FFE3F0',
-    skySoft: '#DBF3FC',
-    sunSoft: '#FFF0C7',
-    primaryText: '#5636DE',
-    accentText: '#467000',
-    pinkText: '#B8125F',
-    skyText: '#05729A',
-    sunText: '#855900',
+    onLight: '#1F1C27',
+    highlight: '#594D96',
+    primarySoft: '#ECE9F5',
+    accentSoft: '#EEF2E1',
+    pinkSoft: '#F7E9EE',
+    skySoft: '#E5EFF4',
+    sunSoft: '#F7F0DE',
+    primaryText: '#594D96',
+    accentText: '#56662A',
+    pinkText: '#9A3F5F',
+    skyText: '#346A82',
+    sunText: '#7A5A16',
   },
 } as const;
 
@@ -75,13 +75,13 @@ export type ColorToken = keyof (typeof palette)['dark'];
 
 /** Result bars, in rank order (1st place first). */
 export const resultBarColors = [
-  '#C8FF3D', // lime
-  '#FF4FA3', // pink
-  '#3DD6FF', // sky
-  '#FFC93D', // sun
-  '#7B5CFF', // violet
-  '#FF8A3D', // orange
-  '#3DFFB2', // mint
+  '#B9CF78', // lime
+  '#D9849F', // pink
+  '#77B0C7', // sky
+  '#DDBB6E', // sun
+  '#8577CC', // violet
+  '#DB946B', // orange
+  '#86C2A4', // mint
 ] as const;
 
 export const radii = {
