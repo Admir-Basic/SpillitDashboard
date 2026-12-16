@@ -1,7 +1,7 @@
 'use client';
 
 import { useMutation } from '@tanstack/react-query';
-import { Check, Copy, KeyRound, Loader2, ShieldCheck, ShieldOff } from 'lucide-react';
+import { Check, Copy, KeyRound, Loader2, LogOut, ShieldCheck, ShieldOff } from 'lucide-react';
 import QRCode from 'qrcode';
 import { useEffect, useId, useState, type FormEvent, type ReactNode } from 'react';
 import { toast } from 'sonner';
@@ -106,7 +106,7 @@ export function ChangePasswordCard() {
       setCurrent('');
       setNext('');
       setConfirm('');
-      toast.success('Password changed.');
+      toast.success('Password changed. Other sessions were signed out.');
     },
   });
 
@@ -182,6 +182,42 @@ export function ChangePasswordCard() {
           Change password
         </Button>
       </form>
+    </Panel>
+  );
+}
+
+// ─────────────────────────────── Sessions ───────────────────────────────
+
+export function SessionsCard() {
+  const mutation = useMutation({
+    mutationFn: () => api.post<{ revoked: number }>('/admin/me/sessions/revoke-others'),
+    onSuccess: ({ revoked }) => {
+      toast.success(revoked ? `Signed out ${revoked} other session${revoked === 1 ? '' : 's'}.` : 'No other sessions were active.');
+    },
+  });
+
+  return (
+    <Panel
+      title="Sessions"
+      description="You stay signed in while you keep using the dashboard; an idle session ends after a few days. Changing your password signs out every other session."
+      icon={
+        <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-sky-soft text-sky-text">
+          <LogOut className="size-5" aria-hidden />
+        </span>
+      }
+    >
+      <div className="flex flex-col gap-4">
+        <InlineError message={mutation.error ? errorMessage(mutation.error) : null} />
+        <Button
+          variant="outline"
+          className="h-10 self-start rounded-pill px-5"
+          onClick={() => mutation.mutate()}
+          disabled={mutation.isPending}
+        >
+          {mutation.isPending ? <Loader2 className="animate-spin" aria-hidden /> : null}
+          Sign out other sessions
+        </Button>
+      </div>
     </Panel>
   );
 }

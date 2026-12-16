@@ -1,10 +1,12 @@
 /**
- * Admin session shared constants. The admin access token lives only in the
- * httpOnly `sp_admin` cookie: it is set/cleared by `src/app/api/session/route.ts`,
- * attached to backend calls by `src/app/api/backend/[...path]/route.ts` and
- * checked (presence only) by `src/proxy.ts`. Client JS never sees the token.
+ * Admin session shared constants. The admin tokens live only in httpOnly cookies:
+ * `sp_admin` (short-lived access token) and `sp_admin_rt` (refresh token). They are set/cleared by
+ * `src/app/api/session/route.ts`, renewed and attached to backend calls by
+ * `src/app/api/backend/[...path]/route.ts` (see `src/lib/server/admin-session.ts`) and checked
+ * (presence only) by `src/proxy.ts`. Client JS never sees either token.
  */
 export const SESSION_COOKIE = 'sp_admin';
+export const REFRESH_COOKIE = 'sp_admin_rt';
 
 export const LOGIN_PATH = '/login';
 export const HOME_PATH = '/overview';

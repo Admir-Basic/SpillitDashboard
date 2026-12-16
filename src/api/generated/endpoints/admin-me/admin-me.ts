@@ -26,6 +26,7 @@ import type {
 
 import type {
   AdminProfile,
+  AdminRevokedSessions,
   ChangePasswordRequest,
   TotpCodeRequest,
   TotpSetup
@@ -370,6 +371,77 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
         TContext
       > => {
       return useMutation(getAdminTotpDisableMutationOptions(options), queryClient);
+    }
+    export const getAdminLogoutOthersUrl = () => {
+
+
+
+
+  return `/v1/admin/me/sessions/revoke-others`
+}
+
+/**
+ * @summary Signs out every other session of this admin
+ */
+export const adminLogoutOthers = async ( options?: Parameters<typeof customFetch>[1]): Promise<AdminRevokedSessions> => {
+
+  return customFetch<AdminRevokedSessions>(getAdminLogoutOthersUrl(),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+
+
+export const getAdminLogoutOthersMutationKey = () => ['adminLogoutOthers'] as const;
+
+export const getAdminLogoutOthersMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof adminLogoutOthers>>, TError,void, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof adminLogoutOthers>>, TError,void, TContext> => {
+
+const mutationKey = getAdminLogoutOthersMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof adminLogoutOthers>>, void> = () => {
+
+
+          return  adminLogoutOthers(requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type AdminLogoutOthersMutationResult = NonNullable<Awaited<ReturnType<typeof adminLogoutOthers>>>
+
+    export type AdminLogoutOthersMutationError = unknown
+
+
+    /** @summary Signs out every other session of this admin */
+export const useAdminLogoutOthers = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof adminLogoutOthers>>, TError,void, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof adminLogoutOthers>>,
+        TError,
+        void,
+        TContext
+      > => {
+      return useMutation(getAdminLogoutOthersMutationOptions(options), queryClient);
     }
     export const getAdminChangePasswordUrl = () => {
 

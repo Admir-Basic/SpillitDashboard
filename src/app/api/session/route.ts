@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from 'next/server';
 
-import { SESSION_COOKIE } from '@/lib/session';
+import { REFRESH_COOKIE } from '@/lib/session';
+import { clearSessionCookies, isBackendSession, revokeSession, setSessionCookies } from '@/lib/server/admin-session';
 import {
   API_URL,
   BACKEND_TIMEOUT_MS,
@@ -11,12 +12,11 @@ import {
 } from '@/lib/server/backend';
 
 type LoginBody = { email?: unknown; password?: unknown; totp?: unknown };
-type BackendSession = { accessToken: string; expiresAt: string; admin: unknown };
 
 /**
  * POST /api/session — admin login.
  * Forwards `{ email, password, totp? }` to `POST /v1/admin/auth/login`; on success stores the
- * access token in the httpOnly `sp_admin` cookie and returns only `{ admin }` (never the token).
+ * access + refresh tokens in httpOnly cookies (`sp_admin`, `sp_admin_rt`) and returns only `{ admin }`.
  * Backend errors (`{ statusCode, code, message }`, e.g. TOTP_REQUIRED) are passed through as-is.
  */
 export async function POST(request: NextRequest) {
@@ -60,42 +60,29 @@ export async function POST(request: NextRequest) {
     });
   }
 
-  let session: BackendSession;
+  let session: unknown;
   try {
-    session = JSON.parse(text) as BackendSession;
+    session = JSON.parse(text) as unknown;
   } catch {
     return errorResponse(502, 'BAD_GATEWAY', 'Unexpected response from the API.');
   }
-  if (!session.accessToken) return errorResponse(502, 'BAD_GATEWAY', 'Unexpected response from the API.');
+  if (!isBackendSession(session)) return errorResponse(502, 'BAD_GATEWAY', 'Unexpected response from the API.');
 
-  const expires = new Date(session.expiresAt);
   const response = NextResponse.json({ admin: session.admin });
-  response.cookies.set({
-    name: SESSION_COOKIE,
-    value: session.accessToken,
-    httpOnly: true,
-    sameSite: 'strict',
-    secure: process.env.NODE_ENV === 'production',
-    path: '/',
-    ...(Number.isNaN(expires.getTime()) ? {} : { expires }),
-  });
+  setSessionCookies(response.headers, session);
   response.headers.set('cache-control', 'no-store');
   return response;
 }
 
-/** DELETE /api/session — logout (clears the cookie; the backend token simply expires). */
+/** DELETE /api/session — logout: ends the backend session (its access tokens stop working at once) and clears the cookies. */
 export async function DELETE(request: NextRequest) {
   if (isCrossSite(request)) return errorResponse(403, 'CROSS_SITE', 'Cross-site request refused.');
 
+  const refreshToken = request.cookies.get(REFRESH_COOKIE)?.value;
+  if (refreshToken) await revokeSession(refreshToken);
+
   const response = NextResponse.json({ ok: true });
-  response.cookies.set({
-    name: SESSION_COOKIE,
-    value: '',
-    httpOnly: true,
-    sameSite: 'strict',
-    secure: process.env.NODE_ENV === 'production',
-    path: '/',
-    maxAge: 0,
-  });
+  clearSessionCookies(response.headers);
+  response.headers.set('cache-control', 'no-store');
   return response;
 }

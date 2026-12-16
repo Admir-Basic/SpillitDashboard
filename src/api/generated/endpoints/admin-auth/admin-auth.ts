@@ -17,6 +17,7 @@ import type {
 
 import type {
   AdminLoginRequest,
+  AdminRefreshRequest,
   AdminSession
 } from '../../model';
 
@@ -117,4 +118,146 @@ export const useAdminLogin = <TError = unknown,
         TContext
       > => {
       return useMutation(getAdminLoginMutationOptions(options), queryClient);
+    }
+    export const getAdminRefreshUrl = () => {
+
+
+
+
+  return `/v1/admin/auth/refresh`
+}
+
+/**
+ * @summary New access token; rotates the refresh token
+ */
+export const adminRefresh = async (adminRefreshRequest: AdminRefreshRequest, options?: Parameters<typeof customFetch>[1]): Promise<AdminSession> => {
+
+  return customFetch<AdminSession>(getAdminRefreshUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(adminRefreshRequest)
+  }
+);}
+
+
+
+
+
+export const getAdminRefreshMutationKey = () => ['adminRefresh'] as const;
+
+export const getAdminRefreshMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof adminRefresh>>, TError,AdminRefreshMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof adminRefresh>>, TError,AdminRefreshMutationVariables, TContext> => {
+
+const mutationKey = getAdminRefreshMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof adminRefresh>>, AdminRefreshMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  adminRefresh(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type AdminRefreshMutationResult = NonNullable<Awaited<ReturnType<typeof adminRefresh>>>
+    export type AdminRefreshMutationBody = AdminRefreshRequest
+    export type AdminRefreshMutationError = unknown
+    export type AdminRefreshMutationVariables = {data: AdminRefreshRequest}
+
+    /** @summary New access token; rotates the refresh token */
+export const useAdminRefresh = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof adminRefresh>>, TError,AdminRefreshMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof adminRefresh>>,
+        TError,
+        AdminRefreshMutationVariables,
+        TContext
+      > => {
+      return useMutation(getAdminRefreshMutationOptions(options), queryClient);
+    }
+    export const getAdminLogoutUrl = () => {
+
+
+
+
+  return `/v1/admin/auth/logout`
+}
+
+/**
+ * @summary Ends the session of this refresh token
+ */
+export const adminLogout = async (adminRefreshRequest: AdminRefreshRequest, options?: Parameters<typeof customFetch>[1]): Promise<void> => {
+
+  return customFetch<void>(getAdminLogoutUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(adminRefreshRequest)
+  }
+);}
+
+
+
+
+
+export const getAdminLogoutMutationKey = () => ['adminLogout'] as const;
+
+export const getAdminLogoutMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof adminLogout>>, TError,AdminLogoutMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof adminLogout>>, TError,AdminLogoutMutationVariables, TContext> => {
+
+const mutationKey = getAdminLogoutMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof adminLogout>>, AdminLogoutMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  adminLogout(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type AdminLogoutMutationResult = NonNullable<Awaited<ReturnType<typeof adminLogout>>>
+    export type AdminLogoutMutationBody = AdminRefreshRequest
+    export type AdminLogoutMutationError = unknown
+    export type AdminLogoutMutationVariables = {data: AdminRefreshRequest}
+
+    /** @summary Ends the session of this refresh token */
+export const useAdminLogout = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof adminLogout>>, TError,AdminLogoutMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof adminLogout>>,
+        TError,
+        AdminLogoutMutationVariables,
+        TContext
+      > => {
+      return useMutation(getAdminLogoutMutationOptions(options), queryClient);
     }

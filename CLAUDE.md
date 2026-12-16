@@ -12,9 +12,11 @@ Next.js 16 ima breaking promjene (npr. `middleware.ts` → `proxy.ts`) — prije
 - `src/app/login/` — admin login (email + lozinka, pa korak s 6-cifrenim kodom kad backend vrati `TOTP_REQUIRED`), bez sidebara.
 - `src/app/(admin)/account/` — promjena lozinke, 2FA (QR iz `qrcode` + secret, potvrda kodom; isključivanje kodom).
 - **Sesija (httpOnly cookie):**
-  - `src/app/api/session/route.ts` — `POST` prosljeđuje login na `/v1/admin/auth/login`, token sprema u cookie `sp_admin` (httpOnly, SameSite=Strict, Secure u produkciji, ističe s `expiresAt`) i vraća samo `{ admin }`; `DELETE` = logout.
-  - `src/app/api/backend/[...path]/route.ts` — catch-all proxy `/api/backend/<path>?<query>` → `${API_URL}/v1/<path>` s `Authorization: Bearer <cookie>`; vraća status + body (i `content-disposition` za CSV). 401 zbog isteklog/opozvanog tokena briše cookie.
-  - `src/proxy.ts` (Next 16, bivši `middleware.ts`) — bez cookieja → `/login?next=…`; prijavljen + `/login` → `next` ili `/overview`. Provjerava samo postojanje cookieja; token validira backend.
+  - Dva httpOnly cookieja (SameSite=Strict, Secure u produkciji): `sp_admin` = access token (~15 min, ističe s `expiresAt`), `sp_admin_rt` = refresh token (rotira se, ističe s `refreshTokenExpiresAt`). Logika u `src/lib/server/admin-session.ts` (`refreshSession` je single-flight po refresh tokenu + 20 s keš rezultata, da paralelni zahtjevi ne aktiviraju backend detekciju ponovne upotrebe; `setSessionCookies` / `clearSessionCookies` / `revokeSession`).
+  - `src/app/api/session/route.ts` — `POST` prosljeđuje login na `/v1/admin/auth/login`, postavlja oba cookieja i vraća samo `{ admin }`; `DELETE` = logout (`/v1/admin/auth/logout` gasi sesiju na backendu + briše cookieje).
+  - `src/app/api/backend/[...path]/route.ts` — catch-all proxy `/api/backend/<path>?<query>` → `${API_URL}/v1/<path>` s `Authorization: Bearer <cookie>`; vraća status + body (i `content-disposition` za CSV). Nema access cookieja ili backend vrati 401 za token → jednom obnovi sesiju refresh tokenom, ponovi zahtjev i vrati nove cookieje; neuspjela obnova briše oba cookieja.
+  - `src/proxy.ts` (Next 16, bivši `middleware.ts`) — bez ijednog session cookieja → `/login?next=…`; prijavljen + `/login` → `next` ili `/overview`. Provjerava samo postojanje cookieja; token validira backend.
+  - Account stranica: kartica "Sessions" (`POST /admin/me/sessions/revoke-others`).
   - `src/lib/session.ts` (ime cookieja, `safeNextPath`, `isSessionExpired`), `src/lib/server/backend.ts` (server-only `API_URL`).
 - `src/lib/admin.ts` — `AdminProfile`/`AdminRole` tipovi (privremeno ručno, dok se ne regeneriše orval) + `hasRole` (OWNER prolazi sve).
 - `src/hooks/use-admin.ts` — `useAdmin()` (TanStack Query na `/admin/me`, `can(roles)`), `useSetAdmin()`.
@@ -37,7 +39,7 @@ Next.js 16 ima breaking promjene (npr. `middleware.ts` → `proxy.ts`) — prije
 - `pnpm api:generate` — orval iz `API_SPEC_URL` ili `../spillit-backend/contracts/openapi.json` + kopira `socket-events.ts`; ako fajlovi ne postoje, preskače uz upozorenje.
 
 ## Pravila
-- **Admin token nikad u JS-u** (ni localStorage, ni state, ni `NEXT_PUBLIC_*`): živi samo u httpOnly cookieju `sp_admin`.
+- **Admin tokeni nikad u JS-u** (ni localStorage, ni state, ni `NEXT_PUBLIC_*`): žive samo u httpOnly cookiejima `sp_admin` i `sp_admin_rt`.
 - **Svi API pozivi idu kroz `/api/backend/*`** (orval mutator ili `api` helper iz `src/api/client.ts`), nikad direktno na backend iz browsera. `API_URL` je server-only env.
 - Uloge u UI-ju (`nav.ts`, `RoleGate`) su samo UX — backend provjerava ulogu na svakom endpointu; nove stranice dodati u `nav.ts` s `roles`.
 - **Nikad ručno ne uređivati `src/api/generated/`.** Promjena API-ja ide u backend → `contracts:build` → ovdje `pnpm api:generate`.
