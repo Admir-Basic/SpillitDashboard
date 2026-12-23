@@ -8,17 +8,17 @@
 
 export type AppConfigPremium = {
   /**
-     * @minimum -9007199254740991
+     * @minimum 1
      * @maximum 9007199254740991
      */
   answerCoinMultiplier: number;
   /**
-     * @minimum -9007199254740991
+     * @minimum 0
      * @maximum 9007199254740991
      */
   freeStreakSavesPerMonth: number;
   /**
-     * @minimum -9007199254740991
+     * @minimum 0
      * @maximum 9007199254740991
      */
   groupBonusQuestions: number;

@@ -257,4 +257,47 @@ export const FIELD_INFO: Record<string, FieldInfo> = {
     label: 'Home screen widget',
     hint: 'iOS / Android “question of the day” widget data. Off = the widget shows no groups.',
   },
+  'limits.questionSwapsPerDay': {
+    label: 'Question swaps per question',
+    hint: 'How many times a group admin may replace the question of the day before anyone has answered. 0 = off.',
+    min: 0,
+    max: 5,
+    integer: true,
+  },
+  'ads.nativeEnabled': {
+    label: 'Native ad cards',
+    hint: 'One labelled ad card in passive lists (home, pack catalog, history). Never for premium profiles or premium groups.',
+  },
+  'ads.interstitialEnabled': {
+    label: 'Interstitial ads',
+    hint: 'Full-screen ad at a natural break: leaving seen results or a finished quick game. Never before or during voting. Off by default — turn on carefully and watch retention.',
+  },
+  'ads.interstitialFrequency': {
+    label: 'Interstitial every N breaks',
+    hint: 'An interstitial can show on every N-th break (3 = every third).',
+    min: 1,
+    max: 20,
+    integer: true,
+  },
+  'ads.interstitialMinIntervalSec': {
+    label: 'Seconds between interstitials',
+    hint: 'Minimum time between two interstitials on one device.',
+    min: 30,
+    max: 3600,
+    integer: true,
+  },
+  'ads.interstitialPerDay': {
+    label: 'Interstitials per day',
+    hint: 'Daily cap per device. 0 = none.',
+    min: 0,
+    max: 20,
+    integer: true,
+  },
+  'ads.newUserGraceDays': {
+    label: 'Ad-free days for new accounts',
+    hint: 'New accounts see no native or interstitial ads for this many days (rewarded videos are always available).',
+    min: 0,
+    max: 30,
+    integer: true,
+  },
 };

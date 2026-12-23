@@ -614,6 +614,79 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
       > => {
       return useMutation(getRevealQuestionMutationOptions(options), queryClient);
     }
+    export const getSwapQuestionUrl = (id: string,
+    qid: string,) => {
+
+
+
+
+  return `/v1/groups/${id}/questions/${qid}/swap`
+}
+
+/**
+ * @summary Group admin: replace the question of the day with another one, before anyone has answered (PLAN §3.20)
+ */
+export const swapQuestion = async (id: string,
+    qid: string, options?: Parameters<typeof customFetch>[1]): Promise<Question> => {
+
+  return customFetch<Question>(getSwapQuestionUrl(id,qid),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+
+
+export const getSwapQuestionMutationKey = () => ['swapQuestion'] as const;
+
+export const getSwapQuestionMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof swapQuestion>>, TError,SwapQuestionMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof swapQuestion>>, TError,SwapQuestionMutationVariables, TContext> => {
+
+const mutationKey = getSwapQuestionMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof swapQuestion>>, SwapQuestionMutationVariables> = (props) => {
+          const {id,qid} = props ?? {};
+
+          return  swapQuestion(id,qid,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type SwapQuestionMutationResult = NonNullable<Awaited<ReturnType<typeof swapQuestion>>>
+
+    export type SwapQuestionMutationError = unknown
+    export type SwapQuestionMutationVariables = {id: string;qid: string}
+
+    /** @summary Group admin: replace the question of the day with another one, before anyone has answered (PLAN §3.20) */
+export const useSwapQuestion = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof swapQuestion>>, TError,SwapQuestionMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof swapQuestion>>,
+        TError,
+        SwapQuestionMutationVariables,
+        TContext
+      > => {
+      return useMutation(getSwapQuestionMutationOptions(options), queryClient);
+    }
     export const getAnswerQuestionUrl = (id: string,
     qid: string,) => {
 

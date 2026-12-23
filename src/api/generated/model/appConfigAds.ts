@@ -9,8 +9,24 @@
 export type AppConfigAds = {
   interstitialEnabled: boolean;
   /**
-     * @minimum -9007199254740991
+     * @minimum 1
      * @maximum 9007199254740991
      */
   interstitialFrequency: number;
+  /**
+     * @minimum 30
+     * @maximum 9007199254740991
+     */
+  interstitialMinIntervalSec: number;
+  /**
+     * @minimum 0
+     * @maximum 9007199254740991
+     */
+  interstitialPerDay: number;
+  nativeEnabled: boolean;
+  /**
+     * @minimum 0
+     * @maximum 9007199254740991
+     */
+  newUserGraceDays: number;
 };

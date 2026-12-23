@@ -83,6 +83,7 @@ export interface Question {
      */
   quickGameId?: string | null;
   canPredict?: boolean;
+  canSwap?: boolean;
   /** @nullable */
   myPrediction?: string | null;
   /** @nullable */

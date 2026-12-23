@@ -411,6 +411,11 @@ export function PackQuestionsTab({ pack }: { pack: AdminPackDetail }) {
 
       <DataTable
         {...state.tableProps}
+        onSearchChange={(value) => {
+          // A new search is a new result set: rows selected under the old one must not stay selected.
+          setSelected(new Set());
+          state.setSearch(value);
+        }}
         columns={columns}
         data={rows}
         rowCount={query.data?.total}

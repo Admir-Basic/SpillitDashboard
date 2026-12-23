@@ -8,112 +8,117 @@
 
 export type AppConfigLimits = {
   /**
-     * @minimum -9007199254740991
+     * @minimum 2
      * @maximum 9007199254740991
      */
   minActiveMembers: number;
   /**
-     * @minimum -9007199254740991
+     * @minimum 2
      * @maximum 9007199254740991
      */
   maxMembers: number;
   /**
-     * @minimum -9007199254740991
+     * @minimum 0
      * @maximum 9007199254740991
      */
   groupNameMaxLength: number;
   /**
-     * @minimum -9007199254740991
+     * @minimum 0
      * @maximum 9007199254740991
      */
   customQuestionMaxLength: number;
   /**
-     * @minimum -9007199254740991
+     * @minimum 0
      * @maximum 9007199254740991
      */
   dailyTimeChangeCooldownDays: number;
   /**
-     * @minimum -9007199254740991
+     * @minimum 0
      * @maximum 9007199254740991
      */
   referralsForPremium: number;
   /**
-     * @minimum -9007199254740991
+     * @minimum 0
      * @maximum 9007199254740991
      */
   anonymousResultsMinVotes: number;
   /**
-     * @minimum -9007199254740991
+     * @minimum 0
      * @maximum 9007199254740991
      */
   reminderAfterHours: number;
   /**
-     * @minimum -9007199254740991
+     * @minimum 0
      * @maximum 9007199254740991
      */
   streakWarningHours: number;
   /**
-     * @minimum -9007199254740991
+     * @minimum 0
      * @maximum 9007199254740991
      */
   streakWarningMinDays: number;
   /**
-     * @minimum -9007199254740991
+     * @minimum 0
      * @maximum 9007199254740991
      */
   dailyPackQuestions: number;
   /**
-     * @minimum -9007199254740991
+     * @minimum 0
      * @maximum 9007199254740991
      */
   streakSaveHours: number;
   /**
-     * @minimum -9007199254740991
+     * @minimum 0
+     * @maximum 9007199254740991
+     */
+  questionSwapsPerDay: number;
+  /**
+     * @minimum 0
      * @maximum 9007199254740991
      */
   referralWindowDays: number;
   /**
-     * @minimum -9007199254740991
+     * @minimum 0
      * @maximum 9007199254740991
      */
   customQuestionsPerDay: number;
   /**
-     * @minimum -9007199254740991
+     * @minimum 0
      * @maximum 9007199254740991
      */
   quickCoinAnswersPerDay: number;
   /**
-     * @minimum -9007199254740991
+     * @minimum 0
      * @maximum 9007199254740991
      */
   quickMaxGuests: number;
   /**
-     * @minimum -9007199254740991
+     * @minimum 0
      * @maximum 9007199254740991
      */
   writeAnswerMaxLength: number;
   /**
-     * @minimum -9007199254740991
+     * @minimum 0
      * @maximum 9007199254740991
      */
   aiQuestionsPerBatch: number;
   /**
-     * @minimum -9007199254740991
+     * @minimum 0
      * @maximum 9007199254740991
      */
   aiGenerationsPerWeek: number;
   /**
-     * @minimum -9007199254740991
+     * @minimum 0
      * @maximum 9007199254740991
      */
   weeklyAwardsHour: number;
   /**
-     * @minimum -9007199254740991
+     * @minimum 0
      * @maximum 9007199254740991
      */
   photoChallengeWeekday: number;
   /**
-     * @minimum -9007199254740991
+     * @minimum 0
      * @maximum 9007199254740991
      */
   photoRetentionDays: number;

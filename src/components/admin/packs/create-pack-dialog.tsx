@@ -60,7 +60,8 @@ function CreatePackForm({ onCancel }: { onCancel: () => void }) {
     const priceCoins = Number(price);
     if (!nameEn.trim()) return setLocalError('The English name is required.');
     if (!SLUG_PATTERN.test(s) || s.length < 2) return setLocalError('Slug: 2–60 lowercase letters, digits and dashes.');
-    if (!Number.isInteger(priceCoins) || priceCoins < 0) return setLocalError('Price must be a whole number of coins (0 = free).');
+    // Number('') is 0, so an empty field would silently create a free pack.
+    if (!price.trim() || !Number.isInteger(priceCoins) || priceCoins < 0) return setLocalError('Price must be a whole number of coins (0 = free).');
     try {
       const pack = await create.mutateAsync({
         data: {

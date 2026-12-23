@@ -121,6 +121,14 @@ export function TransactionsTab({ period }: { period: Period }) {
   const [store, setStore] = useState<AdminStore | typeof ANY>(ANY);
   const [productType, setProductType] = useState<AdminProductType | typeof ANY>(ANY);
 
+  // A new period is a new result set: go back to the first page (state adjusted during render, no effect).
+  const periodKey = `${period.from}|${period.to}`;
+  const [seenPeriodKey, setSeenPeriodKey] = useState(periodKey);
+  if (seenPeriodKey !== periodKey) {
+    setSeenPeriodKey(periodKey);
+    state.resetPage();
+  }
+
   const filters = useMemo(() => {
     const sort = state.sorting[0];
     return {

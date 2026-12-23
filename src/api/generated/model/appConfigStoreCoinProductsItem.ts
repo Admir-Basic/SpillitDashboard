@@ -9,7 +9,7 @@
 export type AppConfigStoreCoinProductsItem = {
   productId: string;
   /**
-     * @minimum -9007199254740991
+     * @minimum 1
      * @maximum 9007199254740991
      */
   coins: number;

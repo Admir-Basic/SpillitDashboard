@@ -10,8 +10,8 @@ import { WorstQuestions } from './worst-questions';
 
 export function ModerationTabs() {
   const { can } = useAdmin();
-  // The banned-words endpoints are ADMIN/CONTENT only, so SUPPORT doesn't get the tab.
-  const canEditWords = can(['ADMIN', 'CONTENT']);
+  // The banned-words endpoints allow ADMIN, CONTENT and SUPPORT (they are part of moderation).
+  const canEditWords = can(['ADMIN', 'CONTENT', 'SUPPORT']);
 
   return (
     <Tabs defaultValue="reports" className="gap-5">

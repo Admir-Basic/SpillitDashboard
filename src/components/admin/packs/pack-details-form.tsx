@@ -146,8 +146,10 @@ function validate(d: PackDraft, isSystem: boolean): FieldIssue[] {
   const issues: FieldIssue[] = [];
   const int = (key: keyof PackDraft, label: string, min: number, max: number) => {
     if (isSystem && SYSTEM_LOCKED.has(key)) return;
-    const n = Number(d[key]);
-    if (!Number.isInteger(n) || n < min || n > max)
+    // Number('') is 0: an empty field must be an error, not a saved 0 (e.g. a free pack).
+    const raw = String(d[key]).trim();
+    const n = Number(raw);
+    if (!raw || !Number.isInteger(n) || n < min || n > max)
       issues.push({ path: key, message: `${label} must be a whole number between ${min} and ${max}` });
   };
   if (!d.name.en.trim()) issues.push({ path: 'name.en', message: 'The English name is required' });

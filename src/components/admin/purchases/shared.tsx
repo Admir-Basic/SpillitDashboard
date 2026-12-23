@@ -186,7 +186,9 @@ export function UtcHint({ value }: { value: string }) {
 
 /** Save text as a file in the browser (CSV export). */
 export function downloadTextFile(filename: string, content: string, type = 'text/csv;charset=utf-8') {
-  const blob = new Blob([content], { type });
+  // UTF-8 BOM so Excel opens the CSV as UTF-8 (names, currencies) instead of the local code page.
+  const bom = /csv/i.test(type) && !content.startsWith('\uFEFF') ? '\uFEFF' : '';
+  const blob = new Blob([bom + content], { type });
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
   link.href = url;
